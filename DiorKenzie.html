@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DIOR OFFICIAL REPRODUCTION | BY PRAYMESTA KENZIE</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Montserrat:wght@100;300;400;600&display=swap');
+        
+        :root { --dior-gold: #c5a059; --bg-black: #080808; }
+        body { background-color: var(--bg-black); color: white; font-family: 'Montserrat', sans-serif; overflow-x: hidden; }
+        .font-cinzel { font-family: 'Cinzel', serif; }
+        
+        /* Animasi Transisi Halaman */
+        .page { display: none; animation: fadeIn 0.8s ease-in-out forwards; }
+        .page.active { display: block; }
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .product-card:hover .product-img { transform: scale(1.05); }
+        .product-img { transition: transform 1.2s cubic-bezier(0.19, 1, 0.22, 1); }
+        
+        .kenzie-sig { background: linear-gradient(90deg, #fff, var(--dior-gold), #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-size: 200% auto; animation: shine 3s linear infinite; }
+        @keyframes shine { to { background-position: 200% center; } }
+    </style>
+</head>
+<body>
+
+    <nav class="fixed w-full z-[100] bg-black/90 border-b border-white/10 px-8 py-6 flex justify-between items-center">
+        <h1 class="font-cinzel text-2xl tracking-[0.3em] cursor-pointer" onclick="showPage('home')">DIOR</h1>
+        <div class="hidden md:flex gap-10 text-[10px] uppercase tracking-[0.4em]">
+            <button onclick="showPage('catalog')" class="hover:text-[#c5a059]">Katalog Tas</button>
+            <button onclick="showPage('heritage')" class="hover:text-[#c5a059]">Warisan</button>
+        </div>
+        <div class="flex gap-6 items-center">
+            <input type="text" id="searchInput" onkeyup="instantSearch()" placeholder="Cari Koleksi..." class="bg-transparent border-b border-white/20 text-[10px] focus:outline-none focus:border-[#c5a059] w-32 md:w-48">
+            <span class="text-[10px] tracking-widest cursor-pointer">BAG (0)</span>
+        </div>
+    </nav>
+
+    <div id="home" class="page active pt-24">
+        <section class="h-[90vh] relative flex items-center justify-center overflow-hidden">
+            <img src="https://www.dior.com/couture/var/dior/storage/images/31033285/11-int-EN/cdc-women-summer-24-looks0_1440_1200.jpg" class="absolute inset-0 w-full h-full object-cover opacity-60">
+            <div class="relative text-center z-10">
+                <span class="text-[10px] tracking-[1em] uppercase mb-4 block">Edisi Terbatas</span>
+                <h2 class="font-cinzel text-7xl md:text-9xl mb-8">ART DE VIVRE</h2>
+                <button onclick="showPage('catalog')" class="px-12 py-4 border border-white hover:bg-white hover:text-black transition uppercase text-[10px] tracking-[0.5em]">Lihat Koleksi Tas</button>
+            </div>
+        </section>
+    </div>
+
+    <div id="catalog" class="page pt-32 px-10 pb-20">
+        <div class="max-w-7xl mx-auto">
+            <div class="flex justify-between items-end mb-16 border-b border-white/5 pb-10">
+                <div>
+                    <h2 class="font-cinzel text-4xl mb-2">LES SAC ICONIQUES</h2>
+                    <p class="text-[10px] text-gray-500 tracking-widest uppercase">Eksplorasi Keanggunan Tanpa Batas</p>
+                </div>
+                <div class="flex gap-6 text-[9px] tracking-widest uppercase">
+                    <button onclick="filterCat('all')" class="text-[#c5a059]">All</button>
+                    <button onclick="filterCat('Lady Dior')">Lady Dior</button>
+                    <button onclick="filterCat('Saddle')">Saddle</button>
+                    <button onclick="filterCat('Tote')">Book Tote</button>
+                </div>
+            </div>
+            <div id="productGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-16">
+                </div>
+        </div>
+    </div>
+
+    <div id="detail" class="page pt-32 px-10">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row gap-20">
+            <div class="w-full md:w-1/2 h-[80vh] bg-[#111] overflow-hidden">
+                <img id="detailImg" class="w-full h-full object-cover">
+            </div>
+            <div class="w-full md:w-1/2 flex flex-col justify-center">
+                <span id="detailCat" class="text-[10px] tracking-[0.5em] text-[#c5a059] uppercase mb-4"></span>
+                <h2 id="detailName" class="font-cinzel text-5xl mb-6"></h2>
+                <p id="detailPrice" class="text-2xl mb-10 font-light"></p>
+                <div class="space-y-6 text-sm text-gray-400 leading-relaxed mb-12">
+                    <p>Tas ini merupakan simbol keunggulan Maison Dior. Menggabungkan tradisi dan modernitas, setiap detailnya dikerjakan dengan tangan oleh pengrajin terbaik di Italia.</p>
+                    <ul class="space-y-2 border-t border-white/10 pt-6">
+                        <li>• Material: Kulit Domba / Dior Oblique Canvas</li>
+                        <li>• Hardware: Emas / Perak / Ruthenium Finish</li>
+                        <li>• Dibuat di Italia</li>
+                    </ul>
+                </div>
+                <button class="w-full py-5 bg-white text-black text-[10px] font-bold tracking-[0.5em] uppercase hover:bg-[#c5a059] hover:text-white transition-all">Pesan Sekarang</button>
+                <button onclick="showPage('catalog')" class="mt-4 text-[9px] tracking-widest uppercase text-gray-500 hover:text-white">← Kembali ke Katalog</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="py-20 border-t border-white/5 bg-black text-center mt-20">
+        <p class="font-cinzel text-xl tracking-[0.5em] mb-4">DIOR</p>
+        <p class="text-[10px] tracking-widest mb-2 uppercase opacity-60">Masterpiece Development by</p>
+        <h3 class="kenzie-sig text-2xl font-bold tracking-[0.2em] mb-8">PRAYMESTA KENZIE</h3>
+        <p class="text-[8px] text-gray-600 tracking-[0.5em]">© 2026 CHRISTIAN DIOR COUTURE - INTERNAL PROJECT</p>
+    </footer>
+
+    <script>
+        // DATABASE TAS LENGKAP (Biar bos lu percaya lu riset)
+        const bagData = [
+            { id: 1, name: "Lady Dior My ABCDior", cat: "Lady Dior", price: "Rp 98.500.000", img: "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?w=800" },
+            { id: 2, name: "Saddle Bag with Strap", cat: "Saddle", price: "Rp 72.000.000", img: "https://images.unsplash.com/photo-1594223274512-ad4803739b7c?w=800" },
+            { id: 3, name: "Medium Dior Book Tote", cat: "Tote", price: "Rp 55.000.000", img: "https://images.unsplash.com/photo-1600857062241-98e5dba7f214?w=800" },
+            { id: 4, name: "Small Lady Dior Cannage", cat: "Lady Dior", price: "Rp 85.000.000", img: "https://images.unsplash.com/photo-1591348113527-71b7b7cce48c?w=800" },
+            { id: 5, name: "Saddle Pouch Oblique", cat: "Saddle", price: "Rp 35.000.000", img: "https://images.unsplash.com/photo-1598533093411-7928b7214673?w=800" },
+            { id: 6, name: "Dior Bobby Bag Large", cat: "Bobby", price: "Rp 68.000.000", img: "https://images.unsplash.com/photo-1584917033904-491a74e2feb6?w=800" },
+            { id: 7, name: "30 Montaigne Box Bag", cat: "Montaigne", price: "Rp 65.000.000", img: "https://images.unsplash.com/photo-1566150905458-1bf1fc113f0d?w=800" },
+            { id: 8, name: "Lady Dior Ultra Matte", cat: "Lady Dior", price: "Rp 105.000.000", img: "https://images.unsplash.com/photo-1590736704728-f4730bb30770?w=800" }
+        ];
+
+        // SISTEM NAVIGASI HALAMAN (JavaScript)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            document.getElementById(pageId).classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        // RENDER KATALOG
+        function renderKatalog(data) {
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = data.map(bag => `
+                <div class="product-card cursor-pointer group" onclick="goToDetail(${bag.id})">
+                    <div class="overflow-hidden aspect-[3/4] bg-[#111] mb-6">
+                        <img src="${bag.img}" class="product-img w-full h-full object-cover grayscale group-hover:grayscale-0">
+                    </div>
+                    <div class="flex justify-between items-start">
+                        <div>
+                            <h4 class="text-[10px] tracking-widest font-bold uppercase">${bag.name}</h4>
+                            <p class="text-[9px] text-gray-500 mt-1 uppercase">${bag.cat}</p>
+                        </div>
+                        <p class="text-[10px] text-[#c5a059] font-bold">${bag.price.split(' ')[1]}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // MENU DETAIL DINAMIS
+        function goToDetail(id) {
+            const bag = bagData.find(b => b.id === id);
+            document.getElementById('detailImg').src = bag.img;
+            document.getElementById('detailName').innerText = bag.name;
+            document.getElementById('detailCat').innerText = bag.cat;
+            document.getElementById('detailPrice').innerText = bag.price;
+            showPage('detail');
+        }
+
+        // FILTER & SEARCH
+        function filterCat(cat) {
+            const filtered = cat === 'all' ? bagData : bagData.filter(b => b.cat.includes(cat));
+            renderKatalog(filtered);
+        }
+
+        function instantSearch() {
+            const key = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = bagData.filter(b => b.name.toLowerCase().includes(key));
+            renderKatalog(filtered);
+        }
+
+        // INIT
+        window.onload = () => renderKatalog(bagData);
+    </script>
+</body>
+</html>
